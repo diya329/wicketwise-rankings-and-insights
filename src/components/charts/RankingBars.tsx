@@ -1,4 +1,4 @@
-import { Bar, BarChart, Cell, LabelList, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, Cell, LabelList, ReferenceLine, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartBox } from "./ChartFrame";
 import { CHART, TooltipCard, datumOf, type TooltipRow } from "./ChartTooltip";
 
@@ -19,6 +19,7 @@ export function RankingBars({
   domain = [0, 100],
   height,
   label = "Adjusted score",
+  reference,
 }: {
   data: RankDatum[];
   selectedId?: number | null;
@@ -28,11 +29,12 @@ export function RankingBars({
   domain?: [number, number | "auto"];
   height?: number;
   label?: string;
+  reference?: { value: number; label: string } | null;
 }) {
   const h = height ?? Math.max(160, data.length * 34 + 20);
   return (
     <ChartBox height={h}>
-      <BarChart data={data} layout="vertical" margin={{ top: 0, right: 48, bottom: 0, left: 0 }} barCategoryGap={7}>
+      <BarChart data={data} layout="vertical" margin={{ top: reference ? 16 : 0, right: 48, bottom: 0, left: 0 }} barCategoryGap={7}>
         <XAxis type="number" domain={domain} hide />
         <YAxis
           type="category"
@@ -43,6 +45,14 @@ export function RankingBars({
           tick={{ fontSize: 11, fill: "var(--color-foreground)" }}
           tickFormatter={(v: string, i: number) => `${data[i]?.rank ?? ""}. ${v.length > 17 ? `${v.slice(0, 16)}…` : v}`}
         />
+        {reference ? (
+          <ReferenceLine
+            x={reference.value}
+            stroke={CHART.gold}
+            strokeDasharray="4 4"
+            label={{ value: reference.label, position: "top", fill: "var(--color-gold)", fontSize: 10 }}
+          />
+        ) : null}
         <Tooltip
           cursor={{ fill: "oklch(1 0 0 / 0.04)" }}
           content={(p) => {
