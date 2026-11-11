@@ -20,7 +20,7 @@ export function Wordmark() {
       <img src={wicketwiseMark} alt="" width={40} height={40} className="h-10 w-10 rounded-xl shadow-glow" />
       <div className="leading-tight">
         <div className="text-gold-metallic font-display text-lg font-bold uppercase italic tracking-[0.08em]">WicketWise</div>
-        <div className="eyebrow text-[9px]">RR Pressure Lab · IPL 2027</div>
+        <div className="eyebrow text-[9px]">RR Pressure Lab</div>
       </div>
     </div>
   );
