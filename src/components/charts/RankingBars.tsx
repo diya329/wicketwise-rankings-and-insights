@@ -39,11 +39,11 @@ export function RankingBars({
         <YAxis
           type="category"
           dataKey="name"
-          width={132}
+          width={150}
           tickLine={false}
           axisLine={false}
           tick={{ fontSize: 11, fill: "var(--color-foreground)" }}
-          tickFormatter={(v: string, i: number) => `${data[i]?.rank ?? ""}. ${v.length > 17 ? `${v.slice(0, 16)}…` : v}`}
+          tickFormatter={(v: string, i: number) => `${data[i]?.rank ?? ""}. ${v.length > 15 ? `${v.slice(0, 14)}…` : v}`}
         />
         {reference ? (
           <ReferenceLine
