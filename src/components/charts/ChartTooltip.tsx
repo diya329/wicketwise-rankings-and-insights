@@ -24,7 +24,7 @@ export function TooltipCard({ title, sub, rows }: { title: ReactNode; sub?: Reac
 }
 
 /** Recharts passes `payload` with the hovered datum; this unwraps it safely. */
-export function datumOf<T>(props: { active?: boolean; payload?: readonly { payload?: unknown }[] }): T | null {
+export function datumOf<T>(props: { active?: boolean | undefined; payload?: readonly { payload?: unknown }[] | undefined }): T | null {
   if (!props.active || !props.payload?.length) return null;
   return (props.payload[0]?.payload as T) ?? null;
 }
