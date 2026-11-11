@@ -186,7 +186,7 @@ function MethodologyPage() {
           })}
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
-          A delivery meeting any one of these conditions is treated as a pressure delivery.
+          The file lists three rules but does not state how they combine; this app assumes a delivery meeting any one rule counts.
         </p>
       </section>
 
