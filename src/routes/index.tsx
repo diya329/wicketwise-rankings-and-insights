@@ -203,7 +203,7 @@ function Overview() {
             {[
               {
                 h: `${s.fasterUnderPressure} of ${s.batterCount} batters score faster under pressure`,
-                d: `Median pressure strike rate is ${fmt.sr(s.medianPressureSr)} vs a median overall strike rate of ${fmt.sr(s.medianOverallSr)} — pressure situations in this sample are run-scoring phases, so survival alone is not enough.`,
+                d: `Median pressure strike rate is ${fmt.sr(s.medianPressureSr)} vs a median overall strike rate of ${fmt.sr(s.medianOverallSr)}.`,
               },
               {
                 h: "Elite batters win on boundaries",
@@ -211,7 +211,7 @@ function Overview() {
               },
               {
                 h: "Control and wicket-taking are separate skills",
-                d: `Pressure economy and wickets per six balls are almost uncorrelated (r = ${fmt.dec2(s.econVsWickets)}). A squad needs both a squeeze bowler and a strike bowler.`,
+                d: `Pressure economy and wickets per six balls are almost uncorrelated (r = ${fmt.dec2(s.econVsWickets)}). Being cheap under pressure does not predict taking wickets, or the reverse.`,
               },
               {
                 h: "Sample size changes the picture",
@@ -221,7 +221,7 @@ function Overview() {
               },
               {
                 h: `${s.dual.length} players qualify in both leaderboards`,
-                d: `Only ${s.dualStrong.length} score 55+ in both: ${s.dualStrong.map((d) => d.batter.player).join(", ") || "none"}. True pressure all-rounders are scarce.`,
+                d: `Only ${s.dualStrong.length} score 55+ in both: ${s.dualStrong.map((d) => d.batter.player).join(", ") || "none"}.`,
               },
             ].map((x, i) => (
               <li key={x.h} className="flex gap-3">
