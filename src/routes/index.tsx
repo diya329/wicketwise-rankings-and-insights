@@ -16,19 +16,28 @@ import { selectTiers, TIERS } from "@/lib/shortlist";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "RR Pressure Lab — The Science of Performing Under Pressure" },
+      { title: "WicketWise | RR Pressure Lab" },
       {
         name: "description",
         content: "Executive overview of pressure-performance rankings for batters and bowlers, built for the Rajasthan Royals IPL 2027 auction.",
       },
-      { property: "og:title", content: "RR Pressure Lab — The Science of Performing Under Pressure" },
+      { property: "og:title", content: "WicketWise | RR Pressure Lab — The Science of Performing Under Pressure" },
       {
         property: "og:description",
-        content: "Who delivers when the game is on the line? Pressure rankings for the IPL 2027 auction.",
+        content: "Who delivers when the game is on the line? WicketWise pressure rankings of batters and bowlers for the IPL 2027 auction.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:site_name", content: "WicketWise" },
+      { property: "og:url", content: "https://wicketwise-rankings-and-insights.lovable.app" },
+      { property: "og:image", content: "https://wicketwise-rankings-and-insights.lovable.app/og-wicketwise.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "WicketWise | RR Pressure Lab — IPL 2027 auction intelligence" },
+      { name: "twitter:title", content: "WicketWise | RR Pressure Lab — The Science of Performing Under Pressure" },
+      { name: "twitter:image", content: "https://wicketwise-rankings-and-insights.lovable.app/og-wicketwise.jpg" },
     ],
+    links: [{ rel: "canonical", href: "https://wicketwise-rankings-and-insights.lovable.app" }],
   }),
   component: Overview,
 });

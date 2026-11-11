@@ -13,19 +13,28 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/methodology")({
   head: () => ({
     meta: [
-      { title: "Behind the Pressure Score — RR Pressure Lab Methodology" },
+      { title: "Methodology | WicketWise | RR Pressure Lab" },
       {
         name: "description",
         content: "Pressure definitions, eligibility rules, score weights, sample-size adjustment, limitations and assumptions behind the rankings.",
       },
-      { property: "og:title", content: "Behind the Pressure Score — RR Pressure Lab" },
+      { property: "og:title", content: "Behind the Pressure Score | WicketWise | RR Pressure Lab" },
       {
         property: "og:description",
         content: "How batter and bowler adjusted pressure scores are built, verified and limited.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:site_name", content: "WicketWise" },
+      { property: "og:url", content: "https://wicketwise-rankings-and-insights.lovable.app/methodology" },
+      { property: "og:image", content: "https://wicketwise-rankings-and-insights.lovable.app/og-wicketwise.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "WicketWise | RR Pressure Lab — IPL 2027 auction intelligence" },
+      { name: "twitter:title", content: "Behind the Pressure Score | WicketWise | RR Pressure Lab" },
+      { name: "twitter:image", content: "https://wicketwise-rankings-and-insights.lovable.app/og-wicketwise.jpg" },
     ],
+    links: [{ rel: "canonical", href: "https://wicketwise-rankings-and-insights.lovable.app/methodology" }],
   }),
   component: MethodologyPage,
 });
