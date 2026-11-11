@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BattingRouteImport } from './routes/batting'
+import { Route as BowlingRouteImport } from './routes/bowling'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const BattingRoute = BattingRouteImport.update({
   path: '/batting',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BowlingRoute = BowlingRouteImport.update({
+  id: '/bowling',
+  path: '/bowling',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/batting': typeof BattingRoute
+  '/bowling': typeof BowlingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/batting': typeof BattingRoute
+  '/bowling': typeof BowlingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/batting': typeof BattingRoute
+  '/bowling': typeof BowlingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/batting'
+  fullPaths: '/' | '/batting' | '/bowling'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/batting'
-  id: '__root__' | '/' | '/batting'
+  to: '/' | '/batting' | '/bowling'
+  id: '__root__' | '/' | '/batting' | '/bowling'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BattingRoute: typeof BattingRoute
+  BowlingRoute: typeof BowlingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BattingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bowling': {
+      id: '/bowling'
+      path: '/bowling'
+      fullPath: '/bowling'
+      preLoaderRoute: typeof BowlingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BattingRoute: BattingRoute,
+  BowlingRoute: BowlingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
