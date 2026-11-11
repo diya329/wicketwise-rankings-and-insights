@@ -31,7 +31,7 @@ function Segmented<T extends string | number>({
             aria-checked={o.value === value}
             onClick={() => onChange(o.value)}
             className={cn(
-              "num rounded-md px-2.5 py-1 text-[11px] transition-colors",
+              "num whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] transition-colors",
               o.value === value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >

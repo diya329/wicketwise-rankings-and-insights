@@ -36,5 +36,5 @@ export const CHART = {
   teal: "var(--color-chart-4)",
   muted: "var(--color-muted-foreground)",
   grid: "oklch(1 0 0 / 0.06)",
-  faint: "oklch(0.66 0.22 357 / 0.28)",
+  faint: "oklch(0.66 0.22 357 / 0.42)",
 };

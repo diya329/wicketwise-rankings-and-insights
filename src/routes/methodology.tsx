@@ -223,7 +223,7 @@ function MethodologyPage() {
       </section>
 
       {/* Sample adjustment */}
-      <Panel title="Sample-size adjustment" subtitle="Small samples are pulled down so a hot streak cannot outrank a long track record.">
+      <Panel title="Sample-size adjustment" subtitle="Smaller samples are discounted so short hot streaks carry less weight than long records.">
         <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
           <div className="space-y-3">
             <p className="rounded-md border border-border bg-surface px-3 py-3 font-mono text-xs leading-relaxed text-foreground">
@@ -245,7 +245,7 @@ function MethodologyPage() {
               <LineChart data={curve} margin={{ top: 8, right: 16, bottom: 8, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="d" tickLine={false} />
-                <YAxis domain={[0.75, 1]} tickFormatter={(v: number) => v.toFixed(2)} tickLine={false} width={44} />
+                <YAxis domain={[0.75, 1]} ticks={[0.75, 0.8, 0.85, 0.9, 0.95, 1]} tickFormatter={(v: number) => v.toFixed(2)} tickLine={false} width={44} />
                 <Tooltip
                   contentStyle={{ background: "var(--color-popover)", border: "1px solid var(--color-border)", borderRadius: 8, fontSize: 12 }}
                   labelFormatter={(v) => `${v} pressure deliveries`}
