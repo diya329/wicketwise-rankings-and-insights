@@ -1,0 +1,10 @@
+Item,Definition
+Scope,IPL seasons 2022–2026 and T20I competitions 2022–2026 from supplied files
+Pressure rule 1,Death phase: 30 or fewer balls remaining in a 20-over innings
+Pressure rule 2,Five or more wickets lost before the delivery
+Pressure rule 3,Chase: <=72 balls remaining and required run rate >=1.25 x current run rate
+Eligibility,At least 60 pressure deliveries across at least 5 matches
+Batter score,40% pressure strike-rate percentile + 25% inverse dismissal-rate percentile + 15% boundary-rate percentile + 20% strike-rate-retention percentile
+Bowler score,40% inverse pressure economy percentile + 25% wickets per 6 balls percentile + 20% dot-ball-rate percentile + 15% inverse boundary-rate percentile
+Sample adjustment,"Raw score x (0.75 + 0.25 x sqrt(min(pressure deliveries, cap)/cap)); cap=250 batter, 300 bowler"
+Caution,"Scores are comparative screening indices, not probabilities; validate roles, IPL-only performance, availability, auction price and squad balance."

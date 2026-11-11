@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BattingRouteImport } from './routes/batting'
+import { Route as BowlingRouteImport } from './routes/bowling'
+import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as ShortlistRouteImport } from './routes/shortlist'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BattingRoute = BattingRouteImport.update({
+  id: '/batting',
+  path: '/batting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BowlingRoute = BowlingRouteImport.update({
+  id: '/bowling',
+  path: '/bowling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShortlistRoute = ShortlistRouteImport.update({
+  id: '/shortlist',
+  path: '/shortlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/batting': typeof BattingRoute
+  '/bowling': typeof BowlingRoute
+  '/methodology': typeof MethodologyRoute
+  '/shortlist': typeof ShortlistRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/batting': typeof BattingRoute
+  '/bowling': typeof BowlingRoute
+  '/methodology': typeof MethodologyRoute
+  '/shortlist': typeof ShortlistRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/batting': typeof BattingRoute
+  '/bowling': typeof BowlingRoute
+  '/methodology': typeof MethodologyRoute
+  '/shortlist': typeof ShortlistRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/batting' | '/bowling' | '/methodology' | '/shortlist'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/batting' | '/bowling' | '/methodology' | '/shortlist'
+  id: '__root__' | '/' | '/batting' | '/bowling' | '/methodology' | '/shortlist'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BattingRoute: typeof BattingRoute
+  BowlingRoute: typeof BowlingRoute
+  MethodologyRoute: typeof MethodologyRoute
+  ShortlistRoute: typeof ShortlistRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/batting': {
+      id: '/batting'
+      path: '/batting'
+      fullPath: '/batting'
+      preLoaderRoute: typeof BattingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bowling': {
+      id: '/bowling'
+      path: '/bowling'
+      fullPath: '/bowling'
+      preLoaderRoute: typeof BowlingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shortlist': {
+      id: '/shortlist'
+      path: '/shortlist'
+      fullPath: '/shortlist'
+      preLoaderRoute: typeof ShortlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BattingRoute: BattingRoute,
+  BowlingRoute: BowlingRoute,
+  MethodologyRoute: MethodologyRoute,
+  ShortlistRoute: ShortlistRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

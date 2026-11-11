@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Leaderboard CSVs live in `src/data/` and are bundled via `?raw` imports, parsed once in `src/lib/datasets.ts`; why: SSR-safe, no network dependency, single source of truth.
+- Ranks come from source `adjusted_score` order and are global (filters never re-rank); why: preserve the supplied rankings.
+- Scoring weights and sample cap are parsed from the methodology CSV text, never hard-coded; why: no silent weight changes.
+- Shortlist tiers are pure rule functions in `src/lib/shortlist.ts` with tests; why: recommendations must be transparent and reproducible.
+- Heavy client deps (recharts, cmdk, radix) are listed in vite optimizeDeps.include; why: late dep discovery re-bundles React mid-session and crashes the preview with duplicate React.

@@ -15,4 +15,21 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    // Pre-bundle lazily-discovered client deps at startup so a mid-session re-optimization
+    // can't leave the page with two React copies ("Cannot read properties of null (reading 'useState')").
+    optimizeDeps: {
+      include: [
+        "recharts",
+        "cmdk",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react",
+      ],
+    },
+  },
 });
