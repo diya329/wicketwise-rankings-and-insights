@@ -13,19 +13,28 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/shortlist")({
   head: () => ({
     meta: [
-      { title: "Auction Shortlist — RR Pressure Lab" },
+      { title: "Auction Shortlist | WicketWise | RR Pressure Lab" },
       {
         name: "description",
         content: "Rule-based IPL 2027 auction shortlist in four priority tiers, with calculated pressure statistics, reasoning and risk factors.",
       },
-      { property: "og:title", content: "Building the Next Champion Squad — RR Pressure Lab" },
+      { property: "og:title", content: "Building the Next Champion Squad | WicketWise | RR Pressure Lab" },
       {
         property: "og:description",
         content: "Must Target, High Priority, Value Picks and Backup Options built from pressure-performance data.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:site_name", content: "WicketWise" },
+      { property: "og:url", content: "https://wicketwise-rankings-and-insights.lovable.app/shortlist" },
+      { property: "og:image", content: "https://wicketwise-rankings-and-insights.lovable.app/og-wicketwise.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "WicketWise | RR Pressure Lab — IPL 2027 auction intelligence" },
+      { name: "twitter:title", content: "Building the Next Champion Squad | WicketWise | RR Pressure Lab" },
+      { name: "twitter:image", content: "https://wicketwise-rankings-and-insights.lovable.app/og-wicketwise.jpg" },
     ],
+    links: [{ rel: "canonical", href: "https://wicketwise-rankings-and-insights.lovable.app/shortlist" }],
   }),
   component: ShortlistPage,
 });

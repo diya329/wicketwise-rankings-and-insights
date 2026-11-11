@@ -23,19 +23,28 @@ export const Route = createFileRoute("/bowling")({
   validateSearch: validatePlayerSearch,
   head: () => ({
     meta: [
-      { title: "Bowling Under Pressure — RR Pressure Lab" },
+      { title: "Bowling Intelligence | WicketWise | RR Pressure Lab" },
       {
         name: "description",
         content: "Ranked pressure bowlers with economy, wickets, dot-ball and boundary-concession rates and sample sizes from the supplied leaderboard.",
       },
-      { property: "og:title", content: "Bowling Under Pressure — RR Pressure Lab" },
+      { property: "og:title", content: "Bowling Under Pressure | WicketWise | RR Pressure Lab" },
       {
         property: "og:description",
         content: "Ranked pressure bowlers with economy, wickets, dot-ball and boundary-concession rates.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:site_name", content: "WicketWise" },
+      { property: "og:url", content: "https://wicketwise-rankings-and-insights.lovable.app/bowling" },
+      { property: "og:image", content: "https://wicketwise-rankings-and-insights.lovable.app/og-wicketwise.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "WicketWise | RR Pressure Lab — IPL 2027 auction intelligence" },
+      { name: "twitter:title", content: "Bowling Under Pressure | WicketWise | RR Pressure Lab" },
+      { name: "twitter:image", content: "https://wicketwise-rankings-and-insights.lovable.app/og-wicketwise.jpg" },
     ],
+    links: [{ rel: "canonical", href: "https://wicketwise-rankings-and-insights.lovable.app/bowling" }],
   }),
   component: BowlingPage,
 });

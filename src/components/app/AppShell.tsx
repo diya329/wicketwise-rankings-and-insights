@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { getDatasets } from "@/lib/datasets";
 import { cn } from "@/lib/utils";
 import { GlobalSearch } from "./GlobalSearch";
+import wicketwiseMark from "@/assets/wicketwise-mark.png";
 
 const NAV = [
   { to: "/", label: "Executive Overview", icon: Gauge, n: "01" },
@@ -16,14 +17,10 @@ const NAV = [
 export function Wordmark() {
   return (
     <div className="flex items-center gap-3">
-      <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-pink-gradient p-px shadow-glow">
-        <div className="flex h-full w-full items-center justify-center rounded-[11px] bg-sidebar">
-          <span className="text-gold-metallic font-display text-lg font-bold italic leading-none tracking-tight">RR</span>
-        </div>
-      </div>
+      <img src={wicketwiseMark} alt="" width={40} height={40} className="h-10 w-10 rounded-xl shadow-glow" />
       <div className="leading-tight">
-        <div className="font-display text-base font-bold uppercase tracking-[0.14em] text-foreground">Pressure Lab</div>
-        <div className="eyebrow text-[9px]">IPL 2027 Auction Intel</div>
+        <div className="text-gold-metallic font-display text-lg font-bold uppercase italic tracking-[0.08em]">WicketWise</div>
+        <div className="eyebrow text-[9px]">RR Pressure Lab</div>
       </div>
     </div>
   );
@@ -144,9 +141,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <div className="lg:hidden">
-            <span className="text-gold-metallic font-display text-base font-bold italic">RR</span>
-            <span className="ml-1.5 font-display text-sm font-bold uppercase tracking-[0.14em]">Pressure Lab</span>
+          <div className="flex items-center gap-2 lg:hidden">
+            <img src={wicketwiseMark} alt="" width={28} height={28} className="h-7 w-7 rounded-lg" />
+            <span className="text-gold-metallic font-display text-base font-bold uppercase italic tracking-[0.06em]">WicketWise</span>
+            <span className="hidden font-display text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground min-[380px]:inline">RR Pressure Lab</span>
           </div>
           <GlobalSearch className="hidden w-full max-w-sm md:block" />
           <div className="ml-auto flex items-center gap-2">

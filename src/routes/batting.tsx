@@ -23,19 +23,28 @@ export const Route = createFileRoute("/batting")({
   validateSearch: validatePlayerSearch,
   head: () => ({
     meta: [
-      { title: "Batting Under Pressure — RR Pressure Lab" },
+      { title: "Batting Intelligence | WicketWise | RR Pressure Lab" },
       {
         name: "description",
         content: "Ranked pressure batters with strike rate, dismissal rate, boundary rate and sample sizes from the supplied leaderboard.",
       },
-      { property: "og:title", content: "Batting Under Pressure — RR Pressure Lab" },
+      { property: "og:title", content: "Batting Under Pressure | WicketWise | RR Pressure Lab" },
       {
         property: "og:description",
         content: "Ranked pressure batters with strike rate, dismissal rate, boundary rate and sample sizes.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:site_name", content: "WicketWise" },
+      { property: "og:url", content: "https://wicketwise-rankings-and-insights.lovable.app/batting" },
+      { property: "og:image", content: "https://wicketwise-rankings-and-insights.lovable.app/og-wicketwise.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "WicketWise | RR Pressure Lab — IPL 2027 auction intelligence" },
+      { name: "twitter:title", content: "Batting Under Pressure | WicketWise | RR Pressure Lab" },
+      { name: "twitter:image", content: "https://wicketwise-rankings-and-insights.lovable.app/og-wicketwise.jpg" },
     ],
+    links: [{ rel: "canonical", href: "https://wicketwise-rankings-and-insights.lovable.app/batting" }],
   }),
   component: BattingPage,
 });
